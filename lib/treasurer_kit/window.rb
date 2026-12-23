@@ -41,21 +41,5 @@ module AppKit
       @status = "Ready"
     end
 
-    def show
-      window("Placeholder App Title", CONF_WINDOW_BOUNDS[:width], CONF_WINDOW_BOUNDS[:height]) {
-        margined false
-
-        vertical_box {
-          label("Label")
-
-          button("Select File") {
-            on_clicked {
-              path = open_file
-              msg_box("Selected", path) if path
-            }
-          }
-        }
-      }.show
-    end
   end
 end
