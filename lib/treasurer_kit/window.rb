@@ -42,8 +42,8 @@ module AppKit
     end
 
     def show
-      window("Placeholder App Title", 480, 300) {
-        margined true
+      window("Placeholder App Title", CONF_WINDOW_BOUNDS[:width], CONF_WINDOW_BOUNDS[:height]) {
+        margined false
 
         vertical_box {
           label("Label")
