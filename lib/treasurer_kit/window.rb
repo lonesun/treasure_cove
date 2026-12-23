@@ -59,6 +59,78 @@ module AppKit
       end
     end
 
+    def select_file_button
+      win2k = {
+        face:        { r: 212, g: 208, b: 200 },
+        highlight:   { r: 255, g: 255, b: 255 },
+        light:       { r: 223, g: 223, b: 223 },
+        shadow:      { r: 128, g: 128, b: 128 },
+        dark_shadow: { r:  64, g:  64, b:  64 },
+        text:        { r:   0, g:   0, b:   0 }
+      }
+      bx = 8
+      by = 8
+      bw = BUTTON_DIMENSIONS[:width]
+      bh = BUTTON_DIMENSIONS[:height]
+      pressed = false
+      hit = ->(mx, my) { mx.between?(bx, bx + bw) && my.between?(by, by + bh) }
+
+      button_area = area do
+        on_draw do
+          rectangle(bx, by, bw, bh) { fill(**win2k[:face]) }
+
+          if pressed
+            rectangle(bx, by, bw, 1) { fill(**win2k[:dark_shadow]) }
+            rectangle(bx, by, 1, bh) { fill(**win2k[:dark_shadow]) }
+            rectangle(bx + 1, by + 1, bw - 2, 1) { fill(**win2k[:shadow]) }
+            rectangle(bx + 1, by + 1, 1, bh - 2) { fill(**win2k[:shadow]) }
+            rectangle(bx, by + bh - 1, bw, 1) { fill(**win2k[:highlight]) }
+            rectangle(bx + bw - 1, by, 1, bh) { fill(**win2k[:highlight]) }
+            rectangle(bx + 1, by + bh - 2, bw - 2, 1) { fill(**win2k[:light]) }
+            rectangle(bx + bw - 2, by + 1, 1, bh - 2) { fill(**win2k[:light]) }
+          else
+            rectangle(bx, by, bw - 1, 1) { fill(**win2k[:highlight]) }
+            rectangle(bx, by, 1, bh - 1) { fill(**win2k[:highlight]) }
+            rectangle(bx + 1, by + 1, bw - 3, 1) { fill(**win2k[:light]) }
+            rectangle(bx + 1, by + 1, 1, bh - 3) { fill(**win2k[:light]) }
+            rectangle(bx, by + bh - 1, bw, 1) { fill(**win2k[:dark_shadow]) }
+            rectangle(bx + bw - 1, by, 1, bh) { fill(**win2k[:dark_shadow]) }
+            rectangle(bx + 1, by + bh - 2, bw - 2, 1) { fill(**win2k[:shadow]) }
+            rectangle(bx + bw - 2, by + 1, 1, bh - 2) { fill(**win2k[:shadow]) }
+          end
+
+          offset = pressed ? 1 : 0
+          text(bx + offset, by + ((bh - 16) / 2) + offset, bw) do
+            default_font family: "Tahoma", size: 11
+            align :center
+            string("Select File") { color(**win2k[:text]) }
+          end
+        end
+
+        on_mouse_down do |event|
+          next unless event[:down] == 1 && hit.call(event[:x], event[:y])
+
+          pressed = true
+          button_area.queue_redraw_all
+        end
+
+        on_mouse_up do |event|
+          next unless pressed && event[:up] == 1
+
+          pressed = false
+          button_area.queue_redraw_all
+          handle_file_selection if hit.call(event[:x], event[:y])
+        end
+
+        on_mouse_crossed do |left|
+          next unless left && pressed
+
+          pressed = false
+          button_area.queue_redraw_all
+        end
+      end
+    end
+
     def handle_file_selection
       selected_path = open_file
       return if selected_path.nil? || selected_path.empty?
