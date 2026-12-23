@@ -37,9 +37,9 @@ module AppKit
     BUTTON_DIMENSIONS = { width: 156, height: 42 }.freeze
     BUTTON_BOUNDS = { x: CONF_WINDOW_BOUNDS[:width] - (CONF_WINDOW_BOUNDS[:width] / 2) - BUTTON_DIMENSIONS[:width] / 2, y: 186, width: BUTTON_DIMENSIONS[:width], height: BUTTON_DIMENSIONS[:height] }.freeze
 
-    # Initialises the main window.
+    # Initialises the main window?
     def initialize
-      @status = "Not Ready" # what does this status even represent?
+      @status = "Not The Mama" # what does this status even represent?
     end
 
     def show
