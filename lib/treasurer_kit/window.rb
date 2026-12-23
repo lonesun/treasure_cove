@@ -42,5 +42,38 @@ module AppKit
       @status = "Ready"
     end
 
+    def show
+      main_window = window("Placeholder App Title", CONF_WINDOW_BOUNDS[:width], CONF_WINDOW_BOUNDS[:height]) do
+        margined false
+        file_picker_box
+      end
+      main_window.show
+    end
+
+    private
+
+    def file_picker_box
+      vertical_box do
+        label("Label")
+        select_file_button
+      end
+    end
+
+    def select_file_button
+      button("Select File") do
+        on_clicked do
+          path = open_file
+          msg_box("Selected", path) if path
+        end
+      end
+    end
+
+  # ------------------------------------------------------------
+  #
+  #           ▄▄▄▄▄ ▄▄ ▄▄  ▄▄ 
+  #           ██▄▄  ██ ███▄██ 
+  #           ██    ██ ██ ▀██  _) _) _)
+  #
+  # ends Window class ------------------------------------------
   end
 end
