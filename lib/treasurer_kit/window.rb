@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "glimmer-dsl-libui"
+Glimmer::Config.logger.level = Logger::FATAL
 
 # Main window class for the Treasurer Kit application.
 # Provides the user interface for interacting with the Treasurer Kit application.

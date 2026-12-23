@@ -4,6 +4,7 @@ source "https://rubygems.org"
 
 # development gems
 gem 'solargraph', group: :development
+gem 'fiddle'
 
 # default gems pulled in by `bundler`
 gem "irb"
