@@ -39,7 +39,7 @@ module AppKit
 
     # Initialises the main window.
     def initialize
-      @status = "Ready"
+      @status = "Not Ready" # what does this status even represent?
     end
 
     def show
