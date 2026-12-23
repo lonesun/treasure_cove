@@ -59,12 +59,6 @@ module AppKit
       end
     end
 
-    def select_file_button
-      button("Select File") do
-        on_clicked { handle_file_selection }
-      end
-    end
-
     def handle_file_selection
       selected_path = open_file
       return if selected_path.nil? || selected_path.empty?
