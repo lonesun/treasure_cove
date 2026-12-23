@@ -61,11 +61,15 @@ module AppKit
 
     def select_file_button
       button("Select File") do
-        on_clicked do
-          path = open_file
-          msg_box("Selected", path) if path
-        end
+        on_clicked { handle_file_selection }
       end
+    end
+
+    def handle_file_selection
+      selected_path = open_file
+      return if selected_path.nil? || selected_path.empty?
+
+      msg_box("Selected", selected_path)
     end
 
   # ------------------------------------------------------------
