@@ -2,6 +2,9 @@
 
 source "https://rubygems.org"
 
+# development gems
+gem 'solargraph', group: :development
+
 # default gems pulled in by `bundler`
 gem "irb"
 gem "rake", ">= 13.0"
